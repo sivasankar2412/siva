@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v25.0 release</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1642;--card:#2b2160;--gold:#ffc23d;--pink:#ff6f91;--text:#fff6e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--text);font-family:'Baloo 2',sans-serif;text-align:center}
+section{display:none;width:100%;max-width:420px}
+section.on{display:block}
+h1{font-size:2rem;line-height:1.2;color:var(--gold);margin:.3em 0}
+input,button{font:inherit;width:100%;padding:12px;margin:8px 0;border-radius:12px;border:2px solid var(--gold)}
+button{background:var(--gold);color:var(--bg);font-weight:800;cursor:pointer}
+.frame{aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative;background:var(--card)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.play img{animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1.25)}}
+#caption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;font-size:1.5rem;font-weight:800;background:linear-gradient(transparent,#000c)}
+.cake{display:flex;justify-content:center;gap:28px;align-items:flex-end;height:90px}
+.candle{width:16px;height:60px;padding:0;margin:0;border:0;border-radius:4px;background:var(--pink);position:relative}
+.candle::before{content:"";position:absolute;left:1px;top:-24px;width:14px;height:22px;border-radius:50% 50% 45% 45%;background:var(--gold);box-shadow:0 0 18px var(--gold);animation:flick .3s infinite alternate}
+.candle.out::before{display:none}
+@keyframes flick{to{transform:scale(.85,1.1)}}
+.base{height:80px;border-radius:14px 14px 4px 4px;background:var(--card);border-top:14px solid var(--pink)}
+.bit{position:fixed;top:-12px;width:9px;height:14px;animation:fall 3.5s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.stage{position:relative;height:110px;overflow:hidden;font-size:56px}
+.stage>span{position:absolute;bottom:10px;white-space:nowrap}
+.panda{animation:chase 3s linear infinite}
+.thief{animation:chase 3s linear -.8s infinite}
+.thief span{font-size:36px}
+@keyframes chase{from{left:100%}to{left:-40%}}
+#letter{white-space:pre-line;text-align:left;background:var(--card);padding:18px;border-radius:16px;line-height:1.6}
+</style>
+</head>
+<body>
+<section id="s1" class="on">
+  <h1>Restricted access</h1>
+  <p>Authorised developers only. Enter your mobile number.</p>
+  <input id="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number">
+  <button id="b1">Verify</button>
+  <p id="e1" role="alert"></p>
+</section>
+<section id="s2">
+  <h1>Number verified</h1>
+  <p>Now, what's your name?</p>
+  <input id="name" placeholder="Sivu">
+  <button id="b2">Open your surprise 🎁</button>
+  <p id="e2" role="alert"></p>
+</section>
+<section id="s3">
+  <video id="vid" src="video.mp4" playsinline controls preload="auto" style="width:100%;max-height:70vh;border-radius:20px"></video>
+  <h1>Happy 25th birthday Sivu ❤️</h1>
+  <button id="b3" hidden>Cut the cake 🎂</button>
+</section>
+<section id="s4">
+  <h1 id="wish">Make a wish, then tap each candle</h1>
+  <div class="cake">
+    <button class="candle" aria-label="Blow candle"></button>
+    <button class="candle" aria-label="Blow candle"></button>
+    <button class="candle" aria-label="Blow candle"></button>
+  </div>
+  <div class="base"></div>
+  <p id="note"></p>
+  <button id="b4" hidden>Wait… who took the cake? 👀</button>
+</section>
+<section id="s5">
+  <h1>The great cake robbery</h1>
+  <div class="stage"><span class="panda">🐼</span><span class="thief"><span>🍰</span>🐧</span></div>
+  <p id="joke">Penguin: “I’m only testing it in production.”</p>
+  <button id="b5">One last message 💌</button>
+</section>
+<section id="s6">
+  <h1>For you, Sivu ❤️</h1>
+  <div id="letter">Happy birthday Sivu,
+
+I met you on 2024 May 6th. I might not have been that close when I met you. Later, your behaviour, actions, talking, all of that made me feel something special about you. If I start saying anything, there are a lot of things to say, but you're literally too busy. One message in the morning and night or evening, I hope. Even with our busy schedules you're giving some of your time to me, and I'm so grateful for that.
+
+I remember our conversation started when I was sad. The way you consoled me and convinced me, that is where the path started, I think in June 2024.
+
+If you don't mind, I want to see that Siva raaaaaaaa 🫠
+
+I wish God fills your life with whatever you want to do, whether you're with me or not. I will never change. Sometimes I showed my many moods because of other girls' actions with you… don't take all those to heart, because it's like a natural reaction, okay 🤭
+
+I liked it most when you smile, Sivuuu. I want to see that as long as my soul is in this body 🫂
+
+Once again, wishing you many more happy returns of the day, Sivuuuuuu… ❤️🫠🫂</div>
+</section>
+<script>
+// EDIT HERE
+const PHONE_CODE = "6ccb4be04b0edd005a8be29226f6d45b85d1f6d123029a9425910073c26b0aea";
+const NOTE = "Build passed ✅ Sivu 25.0 is live. Keep smiling, keep shipping.";
+
+const $ = id => document.getElementById(id);
+const show = id => document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
+const hash = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2,"0")).join("");
+
+$("b1").onclick = async () => {
+  const n = $("phone").value.replace(/\D/g,"").slice(-10);
+  if (n.length !== 10) return $("e1").textContent = "Enter all 10 digits.";
+  const h = await hash(n);
+  if (location.search === "?setup") return prompt("Copy this into PHONE_CODE", h);
+  if (h === PHONE_CODE) show("s2");
+  else $("e1").textContent = "403: this surprise isn't for that number.";
+};
+
+function music(){
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = [[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+  let t = ac.currentTime + .1;
+  for (const [f,d] of notes){
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(.001,t);
+    g.gain.exponentialRampToValueAtTime(.12,t+.05);
+    g.gain.exponentialRampToValueAtTime(.001,t+d*.55);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d*.6);
+    t += d*.55;
+  }
+}
+
+function confetti(){
+  for (let i=0;i<90;i++){
+    const c = document.createElement("i"); c.className = "bit";
+    c.style.cssText = `left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 65%);animation-delay:${Math.random()*1.5}s`;
+    document.body.append(c); setTimeout(() => c.remove(), 5500);
+  }
+}
+
+$("b2").onclick = () => {
+  if (!/siv[au]/i.test($("name").value)) return $("e2").textContent = "Hint: what do your close ones call you?";
+  show("s3"); confetti();
+  $("vid").play().catch(() => {});
+};
+$("vid").onended = $("vid").onerror = () => $("b3").hidden = false;
+$("b3").onclick = () => show("s4");
+$("b4").onclick = () => show("s5");
+$("b5").onclick = () => show("s6");
+
+document.querySelectorAll(".candle").forEach(c => c.onclick = () => {
+  c.classList.add("out");
+  if (document.querySelectorAll(".out").length === 3){
+    $("wish").textContent = "Happy birthday, Sivu!";
+    $("note").textContent = NOTE; confetti(); music(); $("b4").hidden = false;
+  }
+});
+console.log("%c🎁 You inspected the code, didn't you? Happy 25th, developer!", "font-size:18px;color:#ff6f91");
+</script>
+</body>
+</html>

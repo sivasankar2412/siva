@@ -40,7 +40,7 @@ button{background:var(--gold);color:var(--bg);font-weight:800;cursor:pointer}
 <body>
 <section id="s1" class="on">
   <h1>Restricted access</h1>
-  <p>Authorised developers only. Enter your mobile number.</p>
+  <p>Enter your number, birthday boy! 🎉</p>
   <input id="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number">
   <button id="b1">Verify</button>
   <p id="e1" role="alert"></p>
@@ -69,31 +69,31 @@ button{background:var(--gold);color:var(--bg);font-weight:800;cursor:pointer}
   <button id="b4" hidden>Wait… who took the cake? 👀</button>
 </section>
 <section id="s5">
-  <h1>The great cake robbery</h1>
-  <div class="stage"><span class="panda">🐼</span><span class="thief"><span>🍰</span>🐧</span></div>
-  <p id="joke">Penguin: “I’m only testing it in production.”</p>
+  <h1>Cake thief alert 🚨</h1>
+  <div id="actor" style="font-size:80px;min-height:130px"></div>
+  <p id="joke" style="min-height:3em;font-size:1.2rem"></p>
   <button id="b5">One last message 💌</button>
 </section>
 <section id="s6">
   <h1>For you, Sivu ❤️</h1>
-  <div id="letter">Happy birthday Sivu,
+  <div id="letter">Happy birthday, Sivu!
 
-I met you on 2024 May 6th. I might not have been that close when I met you. Later, your behaviour, actions, talking, all of that made me feel something special about you. If I start saying anything, there are a lot of things to say, but you're literally too busy. One message in the morning and night or evening, I hope. Even with our busy schedules you're giving some of your time to me, and I'm so grateful for that.
+I met you on 6th May 2024. We might not have been that close when I first met you. Later, your behaviour, your actions and the way you talk made me feel something special about you. If I start talking about it, there is so much to say, but you're literally too busy. I hope for one message in the morning and one at night or in the evening. Even with our busy schedules, you still give me some of your time, and I'm so grateful for that.
 
-I remember our conversation started when I was sad. The way you consoled me and convinced me, that is where the path started, I think in June 2024.
+I remember our conversations started when I was sad. The way you consoled me and convinced me is where this path began, I think in June 2024.
 
 If you don't mind, I want to see that Siva raaaaaaaa 🫠
 
-I wish God fills your life with whatever you want to do, whether you're with me or not. I will never change. Sometimes I showed my many moods because of other girls' actions with you… don't take all those to heart, because it's like a natural reaction, okay 🤭
+I wish that God fulfils everything you want to do in your life, whether I'm with you or not. I will never change. Sometimes I showed my different moods because of how other girls behaved with you… please don't take all those to heart, it's just a natural reaction, okay? 🤭
 
-I liked it most when you smile, Sivuuu. I want to see that as long as my soul is in this body 🫂
+What I like the most is when you smile, Sivuuu. I want to see that smile as long as there is life in me 🫂
 
 Once again, wishing you many more happy returns of the day, Sivuuuuuu… ❤️🫠🫂</div>
 </section>
 <script>
 // EDIT HERE
 const PHONE_CODE = "6ccb4be04b0edd005a8be29226f6d45b85d1f6d123029a9425910073c26b0aea";
-const NOTE = "Build passed ✅ Sivu 25.0 is live. Keep smiling, keep shipping.";
+const NOTE = "Wishing you the best year ahead, filled with happiness, success and lots of smiles ✨";
 
 const $ = id => document.getElementById(id);
 const show = id => document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
@@ -138,7 +138,22 @@ $("b2").onclick = () => {
 };
 $("vid").onended = $("vid").onerror = () => $("b3").hidden = false;
 $("b3").onclick = () => show("s4");
-$("b4").onclick = () => show("s5");
+const STORY = [
+  ["🐵🎂", "Monkey: “Nobody is looking… this cake is mine!”"],
+  ["🐵💨🎂", "Birthday police: “STOP right there!” 🚓"],
+  ["🍌🙈", "Monkey slips on a banana peel…"],
+  ["🎂✈️", "The cake is flying…"],
+  ["😳🍰", "SPLAT! Right on the birthday boy’s face!"],
+  ["🐵😋", "Monkey: “Happy birthday! Can I lick it?”"]
+];
+let timers = [];
+$("b4").onclick = () => {
+  show("s5"); timers.forEach(clearTimeout);
+  timers = STORY.map(([a,t],i) => setTimeout(() => {
+    $("actor").textContent = a; $("joke").textContent = t;
+    $("actor").animate([{transform:"scale(.3) rotate(-20deg)"},{transform:"scale(1.2) rotate(10deg)"},{transform:"none"}], 600);
+  }, i*2200));
+};
 $("b5").onclick = () => show("s6");
 
 document.querySelectorAll(".candle").forEach(c => c.onclick = () => {
